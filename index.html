@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>С юбилеем, дорогая бабуля!</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --card: #ffffff;
+      --text: #2c2520;
+      --muted: #6e6259;
+      --accent: #b86b35;
+      --accent-light: #f5ebe1;
+      --border: #eadfd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      padding: 36px 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(44, 37, 32, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--text);
+    }
+
+    .subtitle {
+      font-size: 1.15rem;
+      color: var(--muted);
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(44, 37, 32, 0.04);
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    .section-desc {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    /* Счётчик времени */
+    .counter-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .counter-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .counter-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 10px;
+      text-align: center;
+    }
+
+    .counter-num {
+      display: block;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+
+    .counter-label {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Карточки 1951 года */
+    .facts-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .fact-item {
+      background: var(--bg);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .fact-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .fact-text {
+      font-size: 1.05rem;
+      color: var(--muted);
+    }
+
+    /* Стих */
+    .poem-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f2e8 100%);
+      border: 1px solid #e5d4c0;
+      text-align: center;
+    }
+
+    .poem-text {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: var(--text);
+      margin: 20px 0;
+      white-space: pre-line;
+    }
+
+    .poem-sign {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 12px;
+    }
+
+    /* Интерактив: пожелания на 76-й год */
+    .wish-area {
+      text-align: center;
+    }
+
+    .wish-box {
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg);
+      border: 1px dashed var(--accent);
+      border-radius: 18px;
+      padding: 22px 18px;
+      margin-bottom: 20px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: var(--text);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .wish-box.animate {
+      transform: scale(0.97);
+      opacity: 0.6;
+    }
+
+    .btn {
+      display: inline-block;
+      width: 100%;
+      max-width: 340px;
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      border-radius: 16px;
+      padding: 18px 24px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(184, 107, 53, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn:hover {
+      background: #a35c2b;
+    }
+
+    .wish-counter {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: var(--muted);
+    }
+
+    /* Конфетти */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 999;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<div class="container">
+  <header>
+    <div class="badge">Юбилей • 75 лет</div>
+    <h1>Дорогая бабуля, с днём рождения!</h1>
+    <p class="subtitle">Небольшая открытка о том, с чего всё начиналось, и о том хорошем, что ждёт впереди.</p>
+  </header>
+
+  <!-- Блок 1: Живой счётчик -->
+  <section>
+    <h2>75 лет в цифрах</h2>
+    <p class="section-desc">Столько времени ты делаешь этот мир теплее и добрее:</p>
+    <div class="counter-grid">
+      <div class="counter-box">
+        <span class="counter-num" id="years">75</span>
+        <span class="counter-label">лет</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="days">—</span>
+        <span class="counter-label">дней</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="hours">—</span>
+        <span class="counter-label">часов</span>
+      </div>
+      <div class="counter-box">
+        <span class="counter-num" id="minutes">—</span>
+        <span class="counter-label">минут</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 2: Тогда (1951 год) -->
+  <section>
+    <h2>Тогда: 1951 год</h2>
+    <p class="section-desc">Каким был мир в год, когда ты родилась:</p>
+    <div class="facts-list">
+      <div class="fact-item">
+        <div class="fact-title">Музыка и кино</div>
+        <div class="fact-text">В 1951 году по радио звучали тёплые пластинки Леонида Утёсова и Клавдии Шульженко, а на экраны выходили добрые фильмы, которые до сих пор приятно пересматривать.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-title">Простые радости</div>
+        <div class="fact-text">В моду только входили первые домашние телевизоры КВН с увеличительной линзой, а главным событием вечера был семейный ужин и разговоры за чаем.</div>
+      </div>
+      <div class="fact-item">
+        <div class="fact-title">Поколение с характером</div>
+        <div class="fact-text">Люди, рождённые 17 декабря 1951 года, умеют по-настоящему ценить близких, держать слово и создавать вокруг себя уют, куда всегда хочется возвращаться.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Блок 3: Сейчас (Стих) -->
+  <section class="poem-card">
+    <h2>Сейчас: 2026 год</h2>
+    <div class="poem-text">Дорогая бабуля, с юбилеем!
+Тебе сегодня семьдесят пять.
+Ты всех роднее и добрее,
+Спешу тебя скорей обнять.
+
+Спасибо за твою заботу,
+За понимание, совет,
+За то, что в трудную минуту
+Всегда поддержишь, дашь ответ.
+
+Желаю крепкого здоровья,
+Спокойных и счастливых дней.
+Пусть каждый час твоей жизни
+Проходит в радости, в тепле.</div>
+    <div class="poem-sign">С любовью и теплом, твой внук</div>
+  </section>
+
+  <!-- Блок 4: Впереди (Пожелания) -->
+  <section class="wish-area">
+    <h2>Впереди: новый год жизни</h2>
+    <p class="section-desc">Нажми на кнопку, чтобы открыть доброе пожелание на твой 76-й год:</p>
+    <div class="wish-box" id="wish-box">
+      Нажми кнопку ниже — здесь появится первое пожелание ✨
+    </div>
+    <button class="btn" id="wish-btn">Открыть пожелание</button>
+    <div class="wish-counter" id="wish-counter"></div>
+  </section>
+</div>
+
+<script>
+  // Дата рождения: 17 декабря 1951 года
+  const birthDate = new Date(1951, 11, 17, 0, 0, 0);
+
+  function updateCounter() {
+    const now = new Date();
+    const diff = now - birthDate;
+
+    if (diff > 0) {
+      const totalMinutes = Math.floor(diff / (1000 * 60));
+      const totalHours = Math.floor(diff / (1000 * 60 * 60));
+      const totalDays = Math.floor(diff / (1000 * 60 * 60 * 24));
+      let years = now.getFullYear() - birthDate.getFullYear();
+      const m = now.getMonth() - birthDate.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < birthDate.getDate())) {
+        years--;
+      }
+
+      document.getElementById('years').textContent = years.toLocaleString('ru-RU');
+      document.getElementById('days').textContent = totalDays.toLocaleString('ru-RU');
+      document.getElementById('hours').textContent = totalHours.toLocaleString('ru-RU');
+      document.getElementById('minutes').textContent = totalMinutes.toLocaleString('ru-RU');
+    }
+  }
+
+  updateCounter();
+  setInterval(updateCounter, 10000);
+
+  // Пожелания
+  const wishes = [
+    "В этом году будет много тёплых встреч, когда вся семья соберётся за одним столом.",
+    "Здоровье не подведёт, а бодрости и сил хватит на все твои любимые дела.",
+    "Каждый месяц принесёт хотя бы одну новость, от которой захочется искренне улыбнуться.",
+    "Дома всегда будет спокойно, уютно и светло, а телефон будет звонить только по хорошим поводам.",
+    "Впереди много ясных солнечных дней, душевных разговоров и приятных сюрпризов от близких.",
+    "Любое дело, за которое ты возьмёшься, будет спориться легко и в удовольствие.",
+    "Рядом всегда будут люди, которые тебя ценят, берегут и любят всем сердцем.",
+    "Пусть этот год запомнится лёгкостью на душе, крепким сном и отличным настроением по утрам."
+  ];
+
+  let currentWishIndex = -1;
+  const wishBox = document.getElementById('wish-box');
+  const wishBtn = document.getElementById('wish-btn');
+  const wishCounter = document.getElementById('wish-counter');
+
+  wishBtn.addEventListener('click', () => {
+    currentWishIndex = (currentWishIndex + 1) % wishes.length;
+    wishBox.classList.add('animate');
+
+    setTimeout(() => {
+      wishBox.textContent = wishes[currentWishIndex];
+      wishBox.classList.remove('animate');
+      wishBtn.textContent = "Ещё одно пожелание";
+      wishCounter.textContent = `Пожелание ${currentWishIndex + 1} из ${wishes.length}`;
+    }, 180);
+
+    launchConfetti();
+  });
+
+  // Конфетти
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  let particles = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function launchConfetti() {
+    const colors = ['#b86b35', '#e6a15c', '#d97b66', '#8fb399', '#e8c56b'];
+    for (let i = 0; i < 45; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: -10,
+        size: Math.random() * 7 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: Math.random() * 3 + 2,
+        speedX: (Math.random() - 0.5) * 2.5,
+        angle: Math.random() * 360
+      });
+    }
+  }
+
+  function animateConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for (let i = particles.length - 1; i >= 0; i--) {
+      const p = particles[i];
+      p.y += p.speedY;
+      p.x += p.speedX;
+      p.angle += 3;
+
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.angle * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+      ctx.restore();
+
+      if (p.y > canvas.height) {
+        particles.splice(i, 1);
+      }
+    }
+    requestAnimationFrame(animateConfetti);
+  }
+
+  animateConfetti();
+  window.addEventListener('load', launchConfetti);
+</script>
+
+</body>
+</html>
